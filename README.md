@@ -1,40 +1,100 @@
-# Altrion Internship Week 2 - 4-bit ALU
+
+# Altrion Internship Week 3 - Self-Checking Testbench
+
+## Project Title
+Self-Checking Testbench for a 4-bit ALU Using Verilog HDL
 
 ## Objective
-Design and simulate a 4-bit Arithmetic Logic Unit (ALU) using Verilog HDL.
+To verify the correctness of a 4-bit Arithmetic Logic Unit (ALU) using an automated testbench and an independent reference model.
 
-## Opcode table
+## Tools Used
+- EDA Playground
+- Icarus Verilog Simulator
+- EPWave
+- Verilog HDL
+- GitHub
+
+## ALU Operations
+
 | Opcode | Operation |
-|---|---|
-| 000 | ADD: A + B |
-| 001 | SUB: A - B using 2's complement |
+|--------|-----------|
+| 000 | ADD |
+| 001 | SUB |
 | 010 | AND |
 | 011 | OR |
 | 100 | XOR |
-| 101 | Logical left shift A by 1 |
-| 110 | Logical right shift A by 1 |
-| 111 | Reserved/default result 0 |
+| 101 | Logical Left Shift |
+| 110 | Logical Right Shift |
+| 111 | Default Result 0 |
 
-## Inputs and outputs
-- a, b: 4-bit operands; opcode: 3-bit operation selector
-- result: 4-bit output
+## Inputs and Outputs
+
+### Inputs
+- a: 4-bit input operand
+- b: 4-bit input operand
+- opcode: 3-bit operation selector
+
+### Outputs
+- result: 4-bit ALU output
 - zero: 1 when result is zero
-- carry: ADD carry-out; SUB carry=1 means no unsigned borrow; shift carry is shifted-out bit
-- overflow: signed 4-bit ADD/SUB overflow
+- carry: Carry-out for addition, no-borrow indication for subtraction, shifted-out bit for shift operations
+- overflow: Signed overflow flag for arithmetic operations
 
-## Files
-- design.sv: ALU RTL
-- testbench.sv: test cases and VCD waveform dump
-- waveform/waveform.png: add your actual EPWave screenshot here
+## Project Files
 
-## Simulation
-1. Select Icarus Verilog in EDA Playground.
-2. Put design.sv in the Design pane and testbench.sv in the Testbench pane.
-3. Run and confirm ALL ALU TESTS PASSED! in the log.
-4. Open EPWave; add a, b, opcode, result, zero, carry, overflow.
-5. Save a screenshot as waveform.png in the waveform folder.
+- design.sv: ALU hardware design
+- testbench.sv: Automated self-checking testbench
+- README.md: Project documentation
+- waveform.png: EPWave simulation waveform screenshot
+
+## Working Principle
+
+The testbench generates input values for a, b, and opcode.
+
+An independent reference model calculates the expected output for each operation.
+
+The actual ALU output is compared against the expected result and flags.
+
+If any mismatch occurs, the testbench displays a FAIL message and increments the error counter.
+
+At the end of simulation, the testbench displays the total number of tests, errors, and final PASS or FAIL status.
+
+## Test Coverage
+
+The ALU has:
+- 16 possible values of input a
+- 16 possible values of input b
+- 8 possible opcode values
+
+Total unique combinations:
+
+16 × 16 × 8 = 2048
+
+The testbench checks all 2048 combinations.
+
+## Simulation Steps
+
+1. Open EDA Playground.
+2. Select Icarus Verilog.
+3. Place design.sv in the Design pane.
+4. Place testbench.sv in the Testbench pane.
+5. Click Run.
+6. Check the simulation log for errors and PASS status.
+7. Open EPWave to inspect signal transitions.
+8. Save the waveform screenshot as waveform.png.
+
+## Expected Result
+
+TOTAL TESTS = 2048
+ERRORS = 0
+FINAL RESULT: ALL TESTS PASSED!
+
+## Conclusion
+
+The self-checking testbench automatically verifies the ALU operations against a reference model and detects mismatches. The complete input and opcode combinations are tested to improve verification confidence.
 
 ## Author
-Name: ____________________
-Internship: Altrion VLSI
-Week: 2
+
+Name: Akilandeshwari S
+
+Internship: Altrion VLSI Week 3
